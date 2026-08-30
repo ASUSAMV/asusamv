@@ -1,0 +1,1098 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <meta name="description" content="Site-ul oficial al Asociației Studenților USAMV București. Află noutăți, proiecte și echipa care te reprezintă.">
+    <link rel="icon" type="image/png" href="logo.webp"> 
+
+    <!-- Open Graph / Previzualizare Social Media & WhatsApp -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Asociația Studenților USAMV | Pagina Oficială">
+    <meta property="og:description" content="Vocea și comunitatea studenților din USAMV București. Află noutăți, proiecte, reprezentare și regulamente.">
+    <meta property="og:url" content="https://morogan-daniel.github.io/test.github.io/">
+    <meta property="og:image" content="https://morogan-daniel.github.io/test.github.io/logo%20canva.png">
+    <meta property="og:image:type" content="image/png">
+    <meta property="og:image:width" content="500">
+    <meta property="og:image:height" content="500">
+
+    <title>Asociația Studenților USAMV | Pagina Oficială</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* ================= Variabile ================= */
+        :root {
+            --primary-green: #235347; 
+            --dark-green: #2A5A40;
+            --accent-gold: #B8A058;
+            --usamv-green: #709900;
+            --bg-white: #FFFFFF;
+            --surface-light: #F4F7F5;
+            --text-dark: #1F2924;
+            --text-muted: #5C6B62;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html, body { scroll-behavior: smooth; scroll-padding-top: 100px; top: 0px !important; }
+        body { font-family: 'Inter', sans-serif; color: var(--text-dark); background-color: var(--surface-light); line-height: 1.6; overflow-x: hidden; }
+        h1, h2, h3, h4 { font-family: 'Poppins', sans-serif; }
+        a { text-decoration: none; color: inherit; }
+        ul { list-style: none; }
+
+        /* ================= Header USAMV ================= */
+        .usamv-header-container {
+            background: var(--bg-white); width: 100%; height: 80px; display: flex;
+            align-items: center; justify-content: center; border-bottom: 1px solid rgba(0,0,0,0.05);
+            transition: transform 0.3s ease-in-out;
+            position: relative; z-index: 2000;
+        }
+        .usamv-inner-wrapper {
+            width: 100%; max-width: 1400px; display: flex; align-items: center;
+            justify-content: space-between; padding: 0 5%; position: relative;
+        }
+        .usamv-logo img { height: 50px; display: block; }
+        
+        /* Dropdown Menus Meniu USAMV */
+        .usamv-menu { position: relative; z-index: 2000; }
+        .usamv-menu ul { display: flex; gap: 25px; align-items: center; margin: 0; padding: 0; list-style: none; }
+        .usamv-menu li { position: relative; }
+        .usamv-menu > ul > li > a {
+            font-family: 'Roboto', sans-serif; font-size: 13px; font-weight: 500;
+            text-transform: uppercase; color: var(--text-dark); transition: 0.3s;
+            padding: 10px 0; position: relative; display: flex; align-items: center; gap: 5px; cursor: pointer;
+        }
+        .usamv-menu > ul > li > a:hover { color: var(--primary-green); }
+        .usamv-menu > ul > li > a.active { color: var(--primary-green); border-bottom: 2px solid var(--primary-green); }
+        
+        /* Dropdown Nivel 1 */
+        .usamv-menu .dropdown-menu {
+            position: absolute; top: 100%; left: 0; background: var(--bg-white);
+            min-width: 260px; box-shadow: 0 10px 25px rgba(0,0,0,0.1); border-radius: 4px;
+            opacity: 0; visibility: hidden; transition: all 0.3s ease;
+            transform: translateY(15px); padding: 10px 0; display: block; border-top: 3px solid var(--primary-green);
+        }
+        .usamv-menu li:hover > .dropdown-menu { opacity: 1; visibility: visible; transform: translateY(0); }
+        
+        .usamv-menu .dropdown-menu li { width: 100%; display: block; }
+        .usamv-menu .dropdown-menu a {
+            padding: 12px 20px; font-size: 13px; font-family: 'Inter', sans-serif; text-transform: none; 
+            color: var(--text-dark); border-bottom: 1px solid rgba(0,0,0,0.05); display: flex; 
+            justify-content: space-between; align-items: center; transition: all 0.2s; font-weight: 400;
+        }
+        .usamv-menu .dropdown-menu li:last-child > a { border-bottom: none; }
+        .usamv-menu .dropdown-menu a:hover { background: var(--surface-light); color: var(--primary-green); padding-left: 25px; }
+
+        /* Dropdown Nivel 2 */
+        .usamv-menu .has-submenu > a::after {
+            content: '\f054'; font-family: 'Font Awesome 6 Free'; font-weight: 900;
+            font-size: 10px; color: #999;
+        }
+        .usamv-menu .dropdown-menu .dropdown-menu {
+            top: -3px; left: 100%; transform: translateX(15px); border-top: 3px solid var(--primary-green);
+        }
+        .usamv-menu .dropdown-menu li:hover > .dropdown-menu { transform: translateX(0); }
+
+        .usamv-tools { display: flex; align-items: center; gap: 15px; }
+        .lang-flag img { height: 14px; opacity: 0.4; transition: 0.3s; cursor: pointer; }
+        .lang-flag:hover img, .lang-flag.active img { opacity: 1; }
+
+        /* Ascundere Widget Google Translate */
+        .VIpgJd-ZVi9od-ORHb-OEVmcd { display: none !important; }
+        .goog-te-banner-frame.skiptranslate { display: none !important; }
+        #google_translate_element { display: none !important; }
+
+        /* ================= Header Asociație ================= */
+        .assoc-header { 
+            background-color: var(--bg-white); padding: 15px 5%; display: flex; 
+            justify-content: space-between; align-items: center; box-shadow: 0 4px 10px rgba(0,0,0,0.05); 
+            position: sticky; top: 0; z-index: 1000; 
+        }
+        .assoc-logo { display: flex; align-items: center; gap: 10px; font-family: 'Poppins', sans-serif; font-weight: 700; font-size: 18px; color: var(--primary-green); }
+        .assoc-logo img { height: 45px; border-radius: 50%; }
+        
+        .assoc-nav ul { display: flex; gap: 20px; align-items: center; }
+        .assoc-nav a { font-weight: 500; font-size: 0.95rem; color: var(--text-dark); transition: color 0.3s;}
+        .assoc-nav a:hover { color: var(--primary-green); }
+        .mobile-toggle { display: none; font-size: 1.8rem; cursor: pointer; color: var(--primary-green); }
+
+        .btn { padding: 12px 28px; border-radius: 50px; font-weight: 600; font-family: 'Poppins', sans-serif; cursor: pointer; transition: all 0.3s ease; display: inline-block; border: none;}
+        .btn-primary { background-color: var(--accent-gold); color: var(--bg-white); }
+        .btn-primary:hover { background-color: #a38d4a; transform: translateY(-2px); box-shadow: 0 4px 15px rgba(184, 160, 88, 0.4); }
+        .btn-outline { background-color: transparent; color: var(--bg-white); border: 2px solid var(--bg-white); }
+        .btn-outline:hover { background-color: var(--bg-white); color: var(--primary-green); transform: translateY(-2px); }
+
+        /* ================= Hero Section ================= */
+        .hero { 
+            background: linear-gradient(rgba(0, 0, 0, 0.55), rgba(0, 0, 0, 0.75)), url(grup-tb.jpeg) center / cover fixed; 
+            color: var(--bg-white); padding: 120px 5%; text-align: center;
+            display: flex; flex-direction: column; justify-content: center; align-items: center;
+            min-height: 80vh; 
+        }
+        .hero-logo-container img {
+            width: 140px; height: 140px; margin-bottom: 25px; border-radius: 50%;
+            background-color: var(--bg-white); border: 3px solid var(--accent-gold);
+            padding: 8px; box-shadow: 0 8px 25px rgba(0,0,0,0.25); object-fit: contain;
+        }
+        .hero h1 { font-size: 3.5rem; margin-bottom: 20px; line-height: 1.2; font-weight: 700; letter-spacing: 1px; text-transform: uppercase;}
+        .hero p { font-size: 1.2rem; max-width: 700px; margin: 0 auto 40px; color: #E0E0E0; line-height: 1.8; font-weight: 300;}
+        .hero-buttons { display: flex; gap: 15px; justify-content: center; }
+
+        /* ================= Titluri Secțiuni ================= */
+        .section { padding: 50px 5%; max-width: 1300px; margin: 0 auto; }
+        .section-header { text-align: center; margin-bottom: 35px; }
+        .section-header h2 { font-size: 2.5rem; color: var(--primary-green); margin-bottom: 15px; text-transform: uppercase;}
+        .section-header h2::after { content: ''; display: block; width: 60px; height: 4px; background: var(--accent-gold); margin: 15px auto 0; border-radius: 2px;}
+        .section-header p { color: var(--text-muted); max-width: 600px; margin: 0 auto; }
+
+        /* ================= Despre Noi ================= */
+        .about-text { text-align: center; max-width: 800px; margin: 0 auto 50px; font-size: 1.1rem; color: var(--text-muted); }
+        .pillars { display: flex; justify-content: space-around; flex-wrap: wrap; gap: 40px; text-align: center; }
+        .pillar { flex: 1; min-width: 250px; padding: 10px; transition: transform 0.3s; display: block; cursor: pointer;}
+        .pillar:hover { transform: translateY(-5px); }
+        .pillar-icon { 
+            width: 80px; height: 80px; margin: 0 auto 20px; background: var(--bg-white); 
+            border-radius: 50%; display: flex; align-items: center; justify-content: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05); transition: all 0.3s ease;
+        }
+        .pillar i { font-size: 2.2rem; color: var(--primary-green); transition: color 0.3s; }
+        .pillar:hover .pillar-icon { background: var(--primary-green); box-shadow: 0 8px 20px rgba(42,90,64,0.2); }
+        .pillar:hover .pillar-icon i { color: var(--accent-gold); }
+        .pillar h4 { color: var(--primary-green); text-transform: uppercase; margin-bottom: 10px; font-size: 1.1rem;}
+
+        /* ================= Echipa & Carusel Optimizat ================= */
+        .team-section { background-color: var(--surface-light); overflow: hidden; }
+        .carousel-wrapper { position: relative; max-width: 1300px; margin: 0 auto; display: flex; align-items: center; gap: 20px; }
+        .carousel-viewport { 
+            overflow: hidden; 
+            flex: 1; 
+            min-width: 0; 
+            padding: 20px 0; 
+            touch-action: pan-y;
+            contain: paint;
+        }
+        .carousel-track { 
+            display: flex; 
+            gap: 24px; 
+            will-change: transform;
+            transform: translateZ(0);
+            backface-visibility: hidden;
+        }
+        .team-card {
+            flex: 0 0 calc((100% - 48px) / 3); 
+            background-color: var(--bg-white); 
+            padding: 35px 20px; 
+            border-radius: 16px; 
+            text-align: center; 
+            box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+            border-bottom: 4px solid transparent; 
+            transition: transform 0.25s ease, box-shadow 0.25s ease, border-bottom 0.25s ease;
+            transform: translateZ(0);
+            backface-visibility: hidden;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .team-card:hover { transform: translateY(-5px); box-shadow: 0 8px 20px rgba(0,0,0,0.06); border-bottom: 4px solid var(--accent-gold); }
+        .member-img { 
+            width: 120px; 
+            height: 120px; 
+            border-radius: 50%; 
+            object-fit: cover; 
+            margin: 0 auto 20px; 
+            border: 3px solid var(--surface-light);
+            display: block;
+        }
+        .member-name { font-size: 1.25rem; color: var(--text-dark); margin-bottom: 8px; font-weight: 700;}
+        .member-role { 
+            color: var(--accent-gold); 
+            font-family: 'Poppins', sans-serif; 
+            font-weight: 600; 
+            font-size: 0.82rem; 
+            text-transform: uppercase; 
+            letter-spacing: 0.5px; 
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 48px;
+            line-height: 1.3;
+        }
+        
+        .carousel-btn {
+            background-color: var(--bg-white); border: 1px solid #e5e5e5; width: 45px; height: 45px;
+            border-radius: 50%; box-shadow: 0 4px 10px rgba(0,0,0,0.1); font-size: 1.2rem;
+            color: var(--primary-green); cursor: pointer; flex-shrink: 0; display: flex;
+            align-items: center; justify-content: center; transition: background-color 0.2s, color 0.2s; z-index: 10;
+        }
+        .carousel-btn:hover { background-color: var(--primary-green); color: var(--bg-white); border-color: var(--primary-green); }
+
+        /* ================= Reprezentare ================= */
+        .rep-container { display: flex; gap: 40px; flex-wrap: wrap; }
+        .rep-col { flex: 1; min-width: 300px; background: var(--bg-white); padding: 40px; border-radius: 16px; border-left: 5px solid var(--primary-green); box-shadow: 0 4px 15px rgba(0,0,0,0.03); }
+        .rep-col h3 { margin-bottom: 20px; color: var(--text-dark); display: flex; align-items: center; gap: 10px;}
+        .rep-col h3 i { color: var(--accent-gold); }
+        .rep-list li { padding: 12px 0; border-bottom: 1px solid var(--surface-light); display: flex; align-items: center; }
+        .rep-list i { color: var(--primary-green); margin-right: 15px; }
+
+        /* ================= Documente ================= */
+        .docs-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 24px;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        
+        .doc-card {
+            background-color: var(--bg-white);
+            border-radius: 12px;
+            padding: 25px 20px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.03);
+            border: 1px solid var(--surface-light);
+            transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .doc-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+            border-color: var(--accent-gold);
+        }
+        
+        .doc-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 10px;
+            background-color: var(--surface-light);
+            color: var(--primary-green);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            flex-shrink: 0;
+            transition: background-color 0.3s, color 0.3s;
+        }
+        
+        .doc-card:hover .doc-icon {
+            background-color: var(--primary-green);
+            color: var(--accent-gold);
+        }
+        
+        .doc-content h4 {
+            color: var(--primary-green);
+            font-size: 1.05rem;
+            margin-bottom: 5px;
+            font-weight: 600;
+        }
+        
+        .doc-content p {
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            line-height: 1.4;
+            margin: 0;
+        }
+        
+        .doc-action {
+            margin-left: auto;
+            color: #ccc;
+            font-size: 1.2rem;
+            transition: color 0.3s ease;
+        }
+        
+        .doc-card:hover .doc-action {
+            color: var(--accent-gold);
+        }
+
+        /* ================= Proiecte ================= */
+        .bento-section { background-color: var(--surface-light); }
+        .bento-container { display: grid; grid-template-columns: 2fr 1fr; gap: 24px; max-width: 1200px; margin: 0 auto; }
+        .bento-box { background-color: var(--bg-white); border-radius: 20px; padding: 40px; transition: transform 0.3s; box-shadow: 0 4px 15px rgba(0,0,0,0.03); }
+        .bento-box:hover { transform: translateY(-5px); }
+        .bento-box h3 { color: var(--primary-green); margin-bottom: 15px; font-size: 1.5rem; display: flex; align-items: center; gap: 10px;}
+        
+        .bento-large { grid-row: span 3; background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.8)), url('bal scena.webp') center/cover; color: var(--bg-white); display: flex; flex-direction: column; justify-content: flex-end; padding: 50px 40px; min-height: 450px;}
+        .bento-large h3 { color: var(--accent-gold); }
+
+        .event-bento { display: flex; align-items: center; gap: 20px; padding: 25px; }
+        .event-date-mini { background: var(--primary-green); color: var(--bg-white); border-radius: 12px; padding: 15px; text-align: center; min-width: 80px; flex-shrink: 0; box-shadow: 0 4px 10px rgba(59, 106, 80, 0.2); }
+        .event-date-mini span { display: block; font-size: 1.35rem; font-weight: 700; line-height: 1.1; font-family: 'Poppins', sans-serif; }
+        .event-date-mini small { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 1px; opacity: 0.9;}
+        .event-details-mini h4 { color: var(--primary-green); margin-bottom: 5px; font-size: 1.15rem; }
+        .event-details-mini p { color: var(--text-muted); font-size: 0.9rem; margin-bottom: 0; line-height: 1.4; }
+        
+        /* ================= Galerie Foto ================= */
+        .aligned-gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; max-width: 1200px; margin: 0 auto; }
+        .gallery-item { border-radius: 12px; overflow: hidden; box-shadow: 0 4px 10px rgba(0,0,0,0.08); transition: transform 0.3s ease, box-shadow 0.3s ease; aspect-ratio: 4 / 3; }
+        .gallery-item:hover { transform: scale(1.02); box-shadow: 0 8px 20px rgba(0,0,0,0.15); }
+        .gallery-item img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+        /* ================= Parteneri ================= */
+        .partners-slider { position: relative; max-width: 1400px; margin: 0 auto; overflow: hidden; padding: 20px 0;}
+        .partners-slider::before, .partners-slider::after { content: ""; position: absolute; top: 0; width: 100px; height: 100%; z-index: 2; }
+        .partners-slider::before { left: 0; background: linear-gradient(to right, var(--surface-light) 0%, rgba(244,247,245,0) 100%); }
+        .partners-slider::after { right: 0; background: linear-gradient(to left, var(--surface-light) 0%, rgba(244,247,245,0) 100%); }
+        .partners-track { display: flex; gap: 40px; width: max-content; animation: scroll-partners 20s linear infinite; }
+        .partners-track:hover { animation-play-state: paused; }
+        .partner-logo { width: 160px; height: 90px; background-color: var(--bg-white); border-radius: 12px; display: flex; align-items: center; justify-content: center; transition: all 0.3s ease; box-shadow: 0 4px 10px rgba(0,0,0,0.03); }
+        .partner-logo img { max-width: 80%; max-height: 80%; object-fit: contain; filter: grayscale(100%); transition: filter 0.3s ease, transform 0.3s ease; }
+        .partner-logo:hover img { filter: grayscale(0%); transform: scale(1.1); }
+        @keyframes scroll-partners { 0% { transform: translateX(0); } 100% { transform: translateX(calc(-50% - 20px)); } }
+
+        /* ================= Footer ================= */
+        .site-footer { background-color: var(--text-dark); color: var(--bg-white); padding: 70px 5% 20px; font-size: 0.9rem; }
+        .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 40px; max-width: 1200px; margin: 0 auto 40px; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 40px; }
+        .footer-brand h3 { font-family: 'Poppins', sans-serif; font-size: 1.8rem; color: var(--accent-gold); margin-bottom: 15px; }
+        .social-icons { display: flex; gap: 15px; margin-top: 20px;}
+        .social-icons a { width: 40px; height: 40px; border-radius: 50%; background-color: rgba(255,255,255,0.1); display: flex; align-items: center; justify-content: center; transition: all 0.3s; color: var(--bg-white); font-size: 1.1rem;}
+        .social-icons a:hover { background-color: var(--accent-gold); color: var(--text-dark); transform: translateY(-3px);}
+        .footer-col h4 { font-size: 1.1rem; margin-bottom: 20px; color: var(--bg-white); text-transform: uppercase; letter-spacing: 1px;}
+        .footer-col ul li { margin-bottom: 12px; color: #D1D8D4;}
+        .footer-col ul li a { transition: color 0.3s; }
+        .footer-col ul li a:hover { color: var(--accent-gold); }
+        .footer-bottom { text-align: center; color: #8A9A91; font-size: 0.85rem; max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 15px;}
+
+        /* ================= RESPONSIVITATE ================= */
+        @media (max-width: 1024px) {
+            .usamv-menu { display: none; }
+            .team-card { flex: 0 0 calc((100% - 24px) / 2); }
+            .aligned-gallery { grid-template-columns: repeat(2, 1fr); }
+        }
+        
+        @media (max-width: 768px) {
+            .section { padding: 35px 5%; }
+            .section-header { margin-bottom: 25px; }
+            
+            .mobile-toggle { 
+                display: block; 
+                order: 3; 
+            }
+            .assoc-nav ul { 
+                display: none; flex-direction: column; position: absolute; top: 100%; left: 0;
+                width: 100%; background-color: var(--bg-white); padding: 20px 0; box-shadow: 0 10px 15px rgba(0,0,0,0.1);
+            }
+            .assoc-nav.active ul { display: flex; }
+            .hero h1 { font-size: 2.5rem; }
+            
+            .hero { background-attachment: scroll !important; }
+            
+            .team-card { flex: 0 0 100%; }
+            .rep-container { flex-direction: column; }
+            
+            .docs-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .bento-container { grid-template-columns: 1fr; }
+            .bento-large { grid-row: span 1; min-height: 350px; }
+            .event-bento { flex-direction: column; text-align: center; }
+            
+            .aligned-gallery { grid-template-columns: 1fr; }
+            
+            .footer-grid { grid-template-columns: 1fr 1fr; }
+            .footer-brand { grid-column: span 2; }
+        }
+        
+        @media (max-width: 600px) {
+            .footer-grid { grid-template-columns: 1fr; }
+            .footer-brand { grid-column: 1; }
+            .footer-bottom { flex-direction: column; text-align: center; }
+        }
+    </style>
+</head>
+<body id="acasa">
+
+    <header class="usamv-header-container" id="globalHeader">
+        <div class="usamv-inner-wrapper">
+            <div class="usamv-logo">
+                <a href="https://usamv.ro">
+                    <img src="https://usamv.ro/wp-content/uploads/2022/10/Capture-removebg-preview.png" alt="USAMV București">
+                </a>
+            </div>
+            
+            <nav class="usamv-menu">
+                <ul>
+                    <li class="has-dropdown"><a href="https://usamv.ro/#">Universitate <i class="fas fa-chevron-down"></i></a>
+                        <ul class="dropdown-menu">
+                            <li class="has-submenu"><a href="https://usamv.ro/#">Despre noi</a>
+                                <ul class="dropdown-menu">
+                                    <li><a href="https://usamv.ro/prezentare/">Prezentare</a></li>
+                                    <li><a href="https://usamv.ro/managementul-calitatii/">Managementul Calității</a></li>
+                                    <li><a href="https://usamv.ro/etica/">Etică</a></li>
+                                    <li><a href="https://usamv.ro/fundatia-usamv/">Fundația USAMV</a></li>
+                                    <li><a href="http://usamv.ro/statiunea-cdvp-pietroasa-istrita/">Stațiunea CDVP Pietroasa – Istrița</a></li>
+                                    <li><a href="https://usamv.ro/statiunea-moara-domneasca/">Stațiunea CDA Moara Domnească</a></li>
+                                    <li><a href="https://usamv.ro/editura-ex-terra-aurum/">Editura Ex Terra Aurum</a></li>
+                                    <li><a href="https://usamv.ro/biblioteca-centrala/">Centrul de Informare și Documentare</a></li>
+                                </ul>
+                            </li>
+                            <li class="has-submenu"><a href="https://usamv.ro/#">Organizare</a>
+                                <ul class="dropdown-menu">
+                                    <li><a href="https://usamv.ro/senat/">Senat</a></li>
+                                    <li><a href="https://usamv.ro/consiliul-de-administratie/">Consiliul de Administrație</a></li>
+                                    <li><a href="https://usamv.ro/conducere/">Conducere</a></li>
+                                    <li><a href="https://usamv.ro/consiliul-stiintific-consultativ/">Consiliul Științific Consultativ</a></li>
+                                </ul>
+                            </li>
+                            <li><a href="https://usamv.ro/documente-strategice/">Documentele universității</a></li>
+                            <li class="has-submenu"><a href="https://usamv.ro/#">Informații publice</a>
+                                <ul class="dropdown-menu">
+                                    <li><a href="https://usamv.ro/resurse-umane/">Resurse umane</a></li>
+                                    <li><a href="https://usamv.ro/achizitii-publice/">Achiziții publice</a></li>
+                                    <li><a href="https://usamv.ro/informatii-de-interes-public/">Informații de interes public</a></li>
+                                    <li><a href="https://usamv.ro/acces-campus/">Acces campus</a></li>
+                                </ul>
+                            </li>
+                        </ul>
+                    </li>
+                    <li class="has-dropdown"><a href="https://usamv.ro/#">Educație <i class="fas fa-chevron-down"></i></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="https://usamv.ro/facultati/">Facultăți</a></li>
+                            <li><a href="https://usamv.ro/scoala-doctorala-usamv/">Studii doctorale</a></li>
+                            <li><a href="https://usamv.ro/colegiul-tertiar-non-universitar/">Colegiul Terțiar Non-Universitar</a></li>
+                            <li><a href="https://usamv.ro/departamentul-pentru-pregatirea-personalului-didactic/">Departamentul pentru Pregătirea Personalului Didactic</a></li>
+                        </ul>
+                    </li>
+                    <li class="has-dropdown"><a href="https://usamv.ro/#">Cercetare <i class="fas fa-chevron-down"></i></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="https://usamv.ro/structura-si-organizare/">Structură și organizare</a></li>
+                            <li><a href="https://usamv.ro/departament-proiecte/">Departament proiecte</a></li>
+                            <li><a href="https://www.qlab.ro/">Centrul de Cercetare QLab</a></li>
+                            <li><a href="https://usamv.ro/centre/">Centrul de Transfer Tehnologic AGROBIOLIFE</a></li>
+                            <li><a href="https://usamv.ro/hrs4r-human-resources-strategy-for-researchers/">HRS4R – Human Resources Strategy for Researchers</a></li>
+                            <li><a href="https://usamv.ro/resurse-online/">Resurse online</a></li>
+                            <li><a href="https://usamv.ro/oportunitati-de-finantare/">Oportunități de finanțare</a></li>
+                            <li class="has-submenu"><a href="https://usamv.ro/jurnale-conferinte-si-simpozioane/">Publicații, conferințe, simpozioane</a>
+                                <ul class="dropdown-menu">
+                                    <li><a href="https://usamv.ro/jurnale/">Publicațiile Universității</a></li>
+                                    <li><a href="https://usamv.ro/conferinta-agriculture-for-life/">Conferinta Agriculture for Life</a></li>
+                                    <li><a href="https://usamv.ro/alte-confetinte-si-simpozioane/">Alte conferințe și simpozioane</a></li>
+                                </ul>
+                            </li>
+                        </ul>
+                    </li>
+                    <li class="has-dropdown"><a href="https://usamv.ro/#">Internațional <i class="fas fa-chevron-down"></i></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="https://usamv.ro/prezentare-2/">Prezentare international</a></li>
+                            <li><a href="https://usamv.ro/acorduri-bilaterale/">Acorduri bilaterale</a></li>
+                            <li><a href="https://usamv.ro/blended-intensive-programmes/">Blended Intensive Programmes</a></li>
+                            <li class="has-submenu"><a href="https://usamv.ro/#">Mobilități Erasmus+</a>
+                                <ul class="dropdown-menu">
+                                    <li><a href="https://usamv.ro/prezentare-program-erasmus/">Prezentare program Erasmus+</a></li>
+                                    <li><a href="https://usamv.ro/apeluri-si-selectii/">Apeluri și selecții studenti / staff</a></li>
+                                    <li><a href="https://usamv.ro/mobilitati-outgoing/">Mobilități outgoing</a></li>
+                                    <li><a href="https://usamv.ro/mobilitati-incoming/">Mobilități incoming</a></li>
+                                    <li><a href="https://usamv.ro/documente-utile/">Documente utile</a></li>
+                                </ul>
+                            </li>
+                            <li><a href="https://usamv.ro/apeluri-noutati/">Apeluri & Noutăți</a></li>
+                            <li><a href="https://usamv.ro/studenti-straini/">Studenți Străini</a></li>
+                            <li><a href="https://usamv.ro/mobilitati-internationale/">Mobilități Internaționale</a></li>
+                        </ul>
+                    </li>
+                    <li class="has-dropdown"><a href="https://usamv.ro/#" class="active">Studenți <i class="fas fa-chevron-down"></i></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="https://usamv.ro/campus/">Campus & Cămine</a></li>
+                            <li><a href="https://usamv.ro/platforme-educationale/">Platforme educaționale</a></li>
+                            <li><a href="https://usamv.ro/burse/">Burse</a></li>
+                            <li><a href="https://usamv.ro/acte-studii/">Acte studii</a></li>
+                            <li><a href="https://usamv.ro/decontare-stb/">Decontare STB</a></li>
+                            <li><a href="https://usamv.ro/regulamente/">Regulamente</a></li>
+                            <li><a href="http://as.usamv.ro/">Asociații studențești</a></li>
+                            <li><a href="https://usamv.ro/tabere/">Tabere</a></li>
+                            <li><a href="https://usamv.ro/societatea-antreprenoriala-studenteasca/">Societatea Antreprenorială Studențească</a></li>
+                            <li><a href="https://usamv.ro/activitati-extracurriculare/">Activități extracurriculare</a></li>
+                            <li><a href="https://usamv.ro/clubul-sportiv-agronomia/">Clubul Sportiv Agronomia</a></li>
+                            <li><a href="https://usamv.ro/centrul-de-consiliere/">Centrul de Consiliere și Orientare în Carieră</a></li>
+                            <li><a href="https://usamv.ro/accesibilitate-si-dizabilitati/">Accesibilitate și dizabilități</a></li>
+                        </ul>
+                    </li>
+                    <li class="has-dropdown"><a href="https://usamv.ro/#">Știri <i class="fas fa-chevron-down"></i></a>
+                         <ul class="dropdown-menu">
+                            <li><a href="https://usamv.ro/noutati/">Noutăți</a></li>
+                            <li><a href="https://usamv.ro/evenimente/">Evenimente</a></li>
+                            <li><a href="https://usamv.ro/file-de-istorie/">File de Istorie</a></li>
+                        </ul>
+                    </li>
+                    <li class="has-dropdown"><a href="https://usamv.ro/admitere/">Admitere </a>
+                    </li>
+                </ul>
+            </nav>
+
+            <div class="usamv-tools">
+                <a onclick="schimbaLimba('en')" data-lang="en" class="lang-flag"><img src="https://usamv.ro/wp-content/plugins/sitepress-multilingual-cms/res/flags/en.png" alt="EN"></a>
+                <a onclick="schimbaLimba('fr')" data-lang="fr" class="lang-flag"><img src="https://usamv.ro/wp-content/plugins/sitepress-multilingual-cms/res/flags/fr.png" alt="FR"></a>
+                <a onclick="schimbaLimba('ro')" data-lang="ro" class="lang-flag active"><img src="https://usamv.ro/wp-content/plugins/sitepress-multilingual-cms/res/flags/ro.png" alt="RO"></a>
+            </div>
+        </div>
+    </header>
+
+    <nav class="assoc-header">
+        <div class="assoc-logo">
+            <a href="index.html#acasa" style="display:flex; align-items:center; gap: 15px;">
+                <img src="logo.webp" alt="Logo AS USAMV">
+                <span>AS-USAMV</span>
+            </a>
+        </div>
+
+        <div class="mobile-toggle" id="mobileMenuBtn">
+            <i class="fas fa-bars"></i>
+        </div>
+
+        <div class="assoc-nav" id="assocNav">
+            <ul>
+                <li><a href="index.html#despre">Despre</a></li>
+                <li><a href="index.html#echipa">Echipa</a></li>
+                <li><a href="index.html#reprezentare">Reprezentare</a></li>
+                <li><a href="index.html#documente">Documente</a></li>
+                <li><a href="index.html#proiecte">Evenimente</a></li>
+                <li><a href="index.html#galerie">Galerie</a></li>
+                <li><a href="contact.html" class="btn btn-primary">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <section id="acasa" class="hero">
+        <div class="hero-logo-container">
+            <img src="logo.webp" alt="Logo"> 
+        </div>
+        <h1>Asociația Studenților la USAMV București</h1>
+        <p>Creat de noi, trăit de voi. Reprezentăm, unim și susținem studenții din Universitatea de Științe Agronomice și Medicină Veterinară din București.</p>
+        <div class="hero-buttons">
+            <a href="index.html#despre" class="btn btn-primary">Cine Suntem</a>
+            <a href="index.html#proiecte" class="btn btn-outline">Următoarele Evenimente</a>
+        </div>
+    </section>
+
+    <section id="despre" class="section">
+        <div class="section-header">
+            <h2>Suntem vocea ta în campus</h2>
+            <p>Asociație non-guvernamentală, apolitică și non-profit care reprezintă interesele studenților.</p>
+        </div>
+        <div class="about-text">
+            Misiunea noastră este să creăm un mediu universitar dinamic, să facilităm comunicarea dintre studenți și conducerea universității și să completăm pregătirea academică prin oportunități de dezvoltare personală și profesională.
+        </div>
+        
+        <div class="pillars">
+            <a href="index.html#reprezentare" class="pillar">
+                <div class="pillar-icon"><i class="fas fa-bullhorn"></i></div>
+                <h4>Reprezentare</h4>
+                <p style="color: var(--text-muted); font-size: 0.95rem;">Îți apărăm drepturile în Senat.</p>
+            </a>
+            <a href="index.html#proiecte" class="pillar">
+                <div class="pillar-icon"><i class="fas fa-hands-helping"></i></div>
+                <h4>Voluntariat</h4>
+                <p style="color: var(--text-muted); font-size: 0.95rem;">Implică-te activ în comunitate.</p>
+            </a>
+            <a href="index.html#proiecte" class="pillar">
+                <div class="pillar-icon"><i class="fas fa-calendar-alt"></i></div>
+                <h4>Dezvoltare</h4>
+                <p style="color: var(--text-muted); font-size: 0.95rem;">Skill-uri pentru viitoarea ta carieră.</p>
+            </a>
+        </div>
+    </section>
+
+    <section id="echipa" class="section team-section">
+        <div class="section-header">
+            <h2>Conducerea Asociației</h2>
+            <p>Oamenii care se asigură că vocea ta este auzită zi de zi.</p>
+        </div>
+        
+        <div class="carousel-wrapper">
+            <button class="carousel-btn" id="prevBtn" aria-label="Card precedent"><i class="fas fa-chevron-left"></i></button>
+            
+            <div class="carousel-viewport">
+                <div class="carousel-track" id="track">
+                    <div class="team-card">
+                        <img src="Pres.webp" alt="Alexandru-Daniel Morogan" class="member-img" width="120" height="120" loading="lazy" decoding="async">
+                        <h3 class="member-name">Alexandru-Daniel Morogan</h3>
+                        <span class="member-role">Președinte</span>
+                    </div>
+                    <div class="team-card">
+                        <img src="Vice.webp" alt="Marius-Andrei Ștefănescu" class="member-img" width="120" height="120" loading="lazy" decoding="async">
+                        <h3 class="member-name">Marius-Andrei Ștefănescu</h3>
+                        <span class="member-role">Vicepreședinte</span>
+                    </div>
+                    <div class="team-card">
+                        <img src="Sg.webp" alt="Mihai Cristea-Mangu" class="member-img" width="120" height="120" loading="lazy" decoding="async">
+                        <h3 class="member-name">Mihai Cristea-Mangu</h3>
+                        <span class="member-role">Secretar General</span>
+                    </div>
+                     <div class="team-card">
+                        <img src="Dir-hr.webp" alt="Isabella Țâcmeanu" class="member-img" width="120" height="120" loading="lazy" decoding="async">
+                        <h3 class="member-name">Isabella Țâcmeanu</h3>
+                        <span class="member-role">Director HR&Organizare</span>
+                    </div>
+                    <div class="team-card">
+                        <img src="Dir-mk.webp" alt="Darian Munteanu" class="member-img" width="120" height="120" loading="lazy" decoding="async">
+                        <h3 class="member-name">Darian Munteanu</h3>
+                        <span class="member-role">Director Marketing&PR</span>
+                    </div>
+                    <div class="team-card">
+                        <img src="Dir-fr.webp" alt="Anna Roman" class="member-img" width="120" height="120" loading="lazy" decoding="async">
+                        <h3 class="member-name">Anna Roman</h3>
+                        <span class="member-role">Director Fundraising</span>
+                    </div>
+                     <div class="team-card">
+                        <img src="Dir-pm.webp" alt="Alexandra Dragomir" class="member-img" width="120" height="120" loading="lazy" decoding="async">
+                        <h3 class="member-name">Alexandra Dragomir</h3>
+                        <span class="member-role">Director Project Management</span>
+                    </div>
+                    <div class="team-card">
+                        <img src="Dir-edu.webp" alt="Cezar Hugeanu" class="member-img" width="120" height="120" loading="lazy" decoding="async">
+                        <h3 class="member-name">Cezar Hugeanu</h3>
+                        <span class="member-role">Director Educațional</span>
+                    </div>
+                    <div class="team-card">
+                        <img src="Rep-agri.webp" alt="Sviatoslav Floshtier" class="member-img" width="120" height="120" loading="lazy" decoding="async">
+                        <h3 class="member-name">Sviatoslav Floshtier</h3>
+                        <span class="member-role">Reprezentant Facultatea de Agricultură</span>
+                    </div>
+                    <div class="team-card">
+                        <img src="Rep-igpa.webp" alt="Mihai Drăgan" class="member-img" width="120" height="120" loading="lazy" decoding="async">
+                        <h3 class="member-name">Mihai Drăgan</h3>
+                        <span class="member-role">Reprezentant Facultatea de Ingineria și Gestiunea Producțiilor Animaliere</span>
+                    </div>
+                    <div class="team-card">
+                        <img src="Rep-horti.webp" alt="Raisa Stoian" class="member-img" width="120" height="120" loading="lazy" decoding="async">
+                        <h3 class="member-name">Raisa Stoian</h3>
+                        <span class="member-role">Reprezentant Facultatea de Horticultură</span>
+                    </div>
+                    <div class="team-card">
+                        <img src="Rep-fifim.webp" alt="Alecsia Sărăcin" class="member-img" width="120" height="120" loading="lazy" decoding="async">
+                        <h3 class="member-name">Alecsia Sărăcin</h3>
+                        <span class="member-role">Reprezentant Facultatea de Îmbunătățiri Funciare și Ingineria Mediului</span>
+                    </div>
+                    <div class="team-card">
+                        <img src="Rep-bth.webp" alt="Andreea Munteanu" class="member-img" width="120" height="120" loading="lazy" decoding="async">
+                        <h3 class="member-name">Andreea Munteanu</h3>
+                        <span class="member-role">Reprezentant Facultatea de Biotehnologii</span>
+                    </div>
+                    <div class="team-card">
+                        <img src="Rep-mdr.webp" alt="Georgiana Sandu" class="member-img" width="120" height="120" loading="lazy" decoding="async">
+                        <h3 class="member-name">Georgiana Sandu</h3>
+                        <span class="member-role">Reprezentant Facultatea de Management și Dezvoltare Rurală</span>
+                    </div>
+                    <div class="team-card">
+                        <img src="Rep-mv.webp" alt="Daniel Vișan" class="member-img" width="120" height="120" loading="lazy" decoding="async">
+                        <h3 class="member-name">Daniel Vișan</h3>
+                        <span class="member-role">Reprezentant Facultatea de Medicină Veterinară</span>
+                    </div>
+                    <div class="team-card">
+                        <img src="Cenzor.webp" alt="Vlad Bucur" class="member-img" width="120" height="120" loading="lazy" decoding="async">
+                        <h3 class="member-name">Vlad Bucur</h3>
+                        <span class="member-role">Cenzor</span>
+                    </div>
+                </div>
+            </div>
+            
+            <button class="carousel-btn" id="nextBtn" aria-label="Card urmator"><i class="fas fa-chevron-right"></i></button>
+        </div>
+    </section>
+
+    <section id="reprezentare" class="section">
+        <div class="section-header">
+            <h2>Reprezentare Studențească</h2>
+            <p>Interesele tale sunt protejate în forurile decizionale.</p>
+        </div>
+        <div class="rep-container">
+            <div class="rep-col">
+                <h3><i class="fas fa-users"></i> Reprezentanți SENAT</h3>
+                <p style="color: var(--text-muted); margin-bottom: 20px;">Senatul USAMV București este locul unde se iau cele mai importante decizii care ne influențează viața de student. Aici, reprezentanții studenților discută și votează alături de profesori pentru a menține un mediu universitar corect, deschis și liber. Hotărârile luate în Senat ghidează întreaga activitate a comunității noastre.</p>
+                <a href="https://usamv.ro/senat/" style="color: var(--primary-green); font-weight: 600; text-decoration: underline;">Vezi lista completă a membrilor senatului <i class="fas fa-arrow-right"></i></a>
+            </div>
+            
+            <div class="rep-col">
+                <h3><i class="fas fa-university"></i> Consilii Facultăți</h3>
+                <ul class="rep-list">
+                    <li><i class="fas fa-check-circle"></i><a href="https://agro-bucuresti.ro/misiune-viziune/#consiliu-facultate" style="color: var(--primary-green); font-weight: 600; text-decoration: underline;"> Facultatea de Agricultură</a></li>
+                    <li><i class="fas fa-check-circle"></i><a href="https://biotehnologii.usamv.ro/misiune-viziune/#consiliu-facultate" style="color: var(--primary-green); font-weight: 600; text-decoration: underline;"> Facultatea de Biotehnologii</a></li>
+                    <li><i class="fas fa-check-circle"></i><a href="https://horticultura-bucuresti.ro/misiune-viziune/#consiliu-facultate" style="color: var(--primary-green); font-weight: 600; text-decoration: underline;"> Facultatea de Horticultură</a></li>
+                    <li><i class="fas fa-check-circle"></i><a href="https://fifim.ro/misiune-viziune/#consiliu-facultate" style="color: var(--primary-green); font-weight: 600; text-decoration: underline;"> Facultatea de Îmbunătățiri Funciare și Ingineria Mediului</a></li>
+                    <li><i class="fas fa-check-circle"></i><a href="https://igpa.ro/despre-noi#Consiliu-Facultate" style="color: var(--primary-green); font-weight: 600; text-decoration: underline;"> Facultatea de Ingineria și Gestiunea Producțiilor Animaliere</a></li>
+                    <li><i class="fas fa-check-circle"></i><a href="https://managusamv.ro/misiune-viziune/#consiliu-facultate" style="color: var(--primary-green); font-weight: 600; text-decoration: underline;"> Facultatea de Management și Dezvoltare Rurală</a></li>
+                    <li><i class="fas fa-check-circle"></i><a href="https://fmvb.ro/misiune-viziune/#consiliu_facultate_nou" style="color: var(--primary-green); font-weight: 600; text-decoration: underline;"> Facultatea de Medicină Veterinară</a></li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section id="documente" class="section">
+        <div class="section-header">
+            <h2>Regulamente și Documente</h2>
+            <p>Informațiile și actele esențiale de care ai nevoie pe parcursul anilor de studiu.</p>
+        </div>
+        
+        <div class="docs-grid">
+            <a href="https://usamv.ro/wp-content/uploads/2025/11/Regulament-privind-acordarea-de-burse-si-alte-forme-de-sprijin-material-Cuantum-14.11.2025.pdf" target="_blank" class="doc-card">
+                <div class="doc-icon">
+                    <i class="fas fa-file-invoice-dollar"></i>
+                </div>
+                <div class="doc-content">
+                    <h4>Regulament Burse</h4>
+                    <p>Criterii de acordare, medii, cuantumuri și acte necesare pentru dosarul social.</p>
+                </div>
+                <div class="doc-action">
+                    <i class="fas fa-download"></i>
+                </div>
+            </a>
+
+            <a href="https://usamv.ro/wp-content/uploads/2026/07/RAPS_2026_2027_FINAL.pdf" target="_blank" class="doc-card">
+                <div class="doc-icon">
+                    <i class="fas fa-book-open"></i>
+                </div>
+                <div class="doc-content">
+                    <h4>Activitatea Profesională (RAPS)</h4>
+                    <p>Regulamentul oficial: credite ECTS, examene, reexaminări și parcurs universitar.</p>
+                </div>
+                <div class="doc-action">
+                    <i class="fas fa-download"></i>
+                </div>
+            </a>
+
+            <a href="https://usamv.ro/wp-content/uploads/2024/11/7eee3f07-c8fc-4f8f-88ca-2833c6b02b0f.pdf" target="_blank" class="doc-card">
+                <div class="doc-icon">
+                    <i class="fas fa-balance-scale"></i>
+                </div>
+                <div class="doc-content">
+                    <h4>Codul Drepturilor Studentului</h4>
+                    <p>Statutul complet, drepturile academice, obligațiile și normele de conduită.</p>
+                </div>
+                <div class="doc-action">
+                    <i class="fas fa-download"></i>
+                </div>
+            </a>
+
+            <a href="https://usamv.ro/wp-content/uploads/2025/07/Carta-USAMVB_2025.pdf" target="_blank" class="doc-card">
+                <div class="doc-icon">
+                    <i class="fas fa-university"></i>
+                </div>
+                <div class="doc-content">
+                    <h4>Carta USAMV București</h4>
+                    <p>Documentul fundamental care reglementează funcționarea și autonomia universității.</p>
+                </div>
+                <div class="doc-action">
+                    <i class="fas fa-download"></i>
+                </div>
+            </a>
+        </div>
+    </section>
+
+    <section id="proiecte" class="section bento-section">
+        <div class="section-header">
+            <h2>Proiectele Noastre</h2>
+            <p>Descoperă activitățile principale și calendarul următoarelor evenimente.</p>
+        </div>
+        <div class="bento-container">
+            <div class="bento-box bento-large">
+                <h3><i class="fas fa-star"></i> Proiectul Anului</h3>
+                <h4 style="font-size: 2.5rem; margin-top: auto">Balul Bobocilor USAMV</h4>
+                <p style="color: #f0f0f0; font-weight: 300;">Cel mai mare eveniment social al anului. Vino să sărbătorim începutul unui nou an universitar alături de colegii tăi!</p>
+            </div>
+            
+            <div class="bento-box event-bento">
+                <div class="event-date-mini">
+                    <span>TBA</span>
+                    <small>Curând</small>
+                </div>
+                <div class="event-details-mini">
+                    <h4>TBA</h4>
+                    <p>To be announced. Detaliile despre următorul eveniment vor fi publicate în curând.</p>
+                </div>
+            </div>
+
+            <div class="event-bento bento-box">
+                <div class="event-date-mini">
+                    <span>TBA</span>
+                    <small>Curând</small>
+                </div>
+                <div class="event-details-mini">
+                    <h4>TBA</h4>
+                    <p>To be announced. Detaliile despre următorul eveniment vor fi publicate în curând.</p>
+                </div>
+            </div>
+
+            <div class="event-bento bento-box">
+                <div class="event-date-mini">
+                    <span>TBA</span>
+                    <small>Curând</small>
+                </div>
+                <div class="event-details-mini">
+                    <h4>TBA</h4>
+                    <p>To be announced. Detaliile despre următorul eveniment vor fi publicate în curând.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <section id="galerie" class="section">
+        <div class="section-header">
+            <h2>Momente din Asociație</h2>
+            <p>O privire rapidă asupra atmosferei din campus și evenimentelor noastre.</p>
+        </div>
+        <div class="aligned-gallery">
+            <div class="gallery-item"><img src="mirea volei.webp" alt="Echipa de volei USAMV" loading="lazy" decoding="async"></div>
+            <div class="gallery-item"><img src="grup-tb.jpeg" alt="Teambuilding Asociație" loading="lazy" decoding="async"></div>
+            <div class="gallery-item"><img src="mara barca.webp" alt="Activități studențești" loading="lazy" decoding="async"></div>
+            <div class="gallery-item"><img src="maini.webp" alt="Voluntariat și echipă" loading="lazy" decoding="async"></div>
+            <div class="gallery-item"><img src="bal scena.webp" alt="Balul Bobocilor" loading="lazy" decoding="async"></div>
+            <div class="gallery-item"><img src="grup-tb.jpeg" alt="Comunitatea USAMV" loading="lazy" decoding="async"></div>
+        </div>
+    </section>
+
+    <footer id="contact" class="site-footer">
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <h3>AS-USAMV</h3>
+                <p>Vocea studenților din Universitatea de Științe Agronomice și Medicină Veterinară București.</p>
+                <div class="social-icons">
+                    <a href="https://www.facebook.com/share/1HAEsCK745/?mibextid=wwXIfr" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                    <a href="https://www.instagram.com/as_usamvb?igsh=OGV4enJ4Y2dya3ph&utm_source=qr" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    <a href="https://www.tiktok.com/@asusamvb?_r=1&_t=ZN-9430d0W7X4I" aria-label="TikTok"><i class="fab fa-tiktok"></i></a>
+                </div>
+            </div>
+
+            <div class="footer-col">
+                <h4>Universitate</h4>
+                <ul>
+                    <li><a href="https://usamv.ro/facultati/">Facultăți</a></li>
+                    <li><a href="https://usamv.ro/burse/">Burse</a></li>
+                    <li><a href="https://usamv.ro/colegiul-tertiar-non-universitar/">Colegiul Terțiar</a></li>
+                    <li><a href="https://usamv.ro/campus/#camine">Cămine Studențești</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h4>Informații Utile</h4>
+                <ul>
+                    <li><a href="https://usamv.ro/noutati/">Noutăți</a></li>
+                    <li><a href="https://usamv.ro/centrul-de-consiliere/">Centrul de Consiliere (CCOC)</a></li>
+                    <li><a href="https://usamv.ro/regulamente/">Regulamente</a></li>
+                    <li><a href="https://usamv.ro/documente-strategice/">Documentele Universității</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h4>Contact Asociație</h4>
+                <ul style="color: #D1D8D4;">
+                    <li><i class="fas fa-map-marker-alt" style="color: var(--accent-gold); width: 20px;"></i> Campus Agronomie, Clădirea CCOC, Demisol</li>
+                    <li><i class="fas fa-envelope" style="color: var(--accent-gold); width: 20px;"></i> <a href="mailto:as@usamv.ro">as@usamv.ro</a></li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <div>&copy; 2024 – <span id="currentYear"></span> Asociația Studenților USAMV. Toate drepturile rezervate.</div>
+            <div style="display: flex; gap: 20px;">
+                <a href="https://usamv.ro/politica-de-confidentialitate/" style="transition: color 0.3s; color: inherit;">Politica de confidențialitate</a>
+                <a href="https://usamv.ro/politica-de-cookies/" style="transition: color 0.3s; color: inherit;">Politica de cookies</a>
+            </div>
+        </div>
+    </footer>
+
+    <div id="google_translate_element"></div>
+
+    <script type="text/javascript">
+        function googleTranslateElementInit() {
+            new google.translate.TranslateElement({pageLanguage: 'ro', autoDisplay: false}, 'google_translate_element');
+        }
+
+        function schimbaLimba(lang) {
+            if (lang === 'ro') {
+                document.cookie = "googtrans=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;";
+                document.cookie = "googtrans=; expires=Thu, 01 Jan 1970 00:00:00 UTC; domain=" + location.hostname + "; path=/;";
+            } else {
+                document.cookie = "googtrans=/ro/" + lang + "; path=/";
+                document.cookie = "googtrans=/ro/" + lang + "; domain=" + location.hostname + "; path=/";
+            }
+            window.location.reload();
+        }
+    </script>
+    <script type="text/javascript" src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            
+            const yearSpan = document.getElementById('currentYear');
+            if (yearSpan) {
+                yearSpan.textContent = new Date().getFullYear();
+            }
+
+            const match = document.cookie.match(/(?:^|;)\s*googtrans=([^;]*)/);
+            let currentLang = 'ro';
+            if (match && match[1]) {
+                currentLang = match[1].split('/').pop();
+            }
+            document.querySelectorAll('.lang-flag').forEach(flag => {
+                flag.classList.remove('active');
+                if (flag.getAttribute('data-lang') === currentLang) {
+                    flag.classList.add('active');
+                }
+            });
+
+            const globalHeader = document.getElementById('globalHeader');
+            let lastScrollY = window.scrollY;
+
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 50) { 
+                    globalHeader.style.transform = 'translateY(-100%)'; 
+                } else {
+                    globalHeader.style.transform = 'translateY(0)'; 
+                }
+                lastScrollY = window.scrollY;
+            }, { passive: true });
+
+            const mobileBtn = document.getElementById('mobileMenuBtn');
+            const mobileNav = document.getElementById('assocNav');
+
+            mobileBtn.addEventListener('click', () => {
+                mobileNav.classList.toggle('active');
+                
+                const icon = mobileBtn.querySelector('i');
+                if (mobileNav.classList.contains('active')) {
+                    icon.classList.remove('fa-bars');
+                    icon.classList.add('fa-times');
+                } else {
+                    icon.classList.remove('fa-times');
+                    icon.classList.add('fa-bars');
+                }
+            });
+
+            const navLinks = mobileNav.querySelectorAll('a');
+            navLinks.forEach(link => {
+                link.addEventListener('click', () => {
+                    mobileNav.classList.remove('active');
+                    const icon = mobileBtn.querySelector('i');
+                    icon.classList.remove('fa-times');
+                    icon.classList.add('fa-bars');
+                });
+            });
+
+            /* ================= Carusel Logic cu Reset la Președinte ================= */
+            const track = document.getElementById('track');
+            const prevBtn = document.getElementById('prevBtn');
+            const nextBtn = document.getElementById('nextBtn');
+            const carouselViewport = document.querySelector('.carousel-viewport');
+            
+            const startCard = track ? track.children[0] : null;
+            let isAnimating = false;
+
+            function getVisibleCount() {
+                const firstCard = track.children[0];
+                if (!carouselViewport || !firstCard) return 1;
+                
+                const viewportWidth = carouselViewport.offsetWidth;
+                const cardWidth = firstCard.offsetWidth;
+                const gap = 24;
+                
+                return Math.max(1, Math.round(viewportWidth / (cardWidth + gap)));
+            }
+
+            function moveNext() {
+                if (isAnimating || !track || track.children.length === 0) return;
+                isAnimating = true;
+
+                const visible = getVisibleCount();
+                const total = track.children.length;
+                const startIndex = Array.from(track.children).indexOf(startCard);
+                
+                let count = visible;
+                if (startIndex > 0 && startIndex < visible) {
+                    count = startIndex;
+                }
+
+                const firstCard = track.children[0];
+                const cardWidth = firstCard.offsetWidth;
+                const gap = 24; 
+                const moveDistance = (cardWidth + gap) * count;
+
+                track.style.transition = 'transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1)';
+                track.style.transform = `translate3d(-${moveDistance}px, 0, 0)`;
+
+                track.addEventListener('transitionend', function handler() {
+                    track.removeEventListener('transitionend', handler);
+                    track.style.transition = 'none'; 
+                    track.style.transform = 'translate3d(0, 0, 0)'; 
+                    
+                    for (let i = 0; i < count; i++) {
+                        if (track.children.length > 0) {
+                            track.appendChild(track.children[0]);
+                        }
+                    }
+                    isAnimating = false;
+                }, { once: true });
+            }
+
+            function movePrev() {
+                if (isAnimating || !track || track.children.length === 0) return;
+                isAnimating = true;
+
+                const visible = getVisibleCount();
+                const total = track.children.length;
+                const startIndex = Array.from(track.children).indexOf(startCard);
+                
+                let count = visible;
+                if (startIndex === 0) {
+                    count = (total % visible) || visible;
+                } else {
+                    const cardsToEnd = total - startIndex;
+                    if (cardsToEnd < visible) {
+                        count = cardsToEnd;
+                    }
+                }
+
+                const firstCard = track.children[0];
+                const cardWidth = firstCard.offsetWidth;
+                const gap = 24; 
+                const moveDistance = (cardWidth + gap) * count;
+
+                for (let i = 0; i < count; i++) {
+                    track.insertBefore(track.lastElementChild, track.firstElementChild);
+                }
+
+                track.style.transition = 'none';
+                track.style.transform = `translate3d(-${moveDistance}px, 0, 0)`;
+
+                requestAnimationFrame(() => {
+                    requestAnimationFrame(() => {
+                        track.style.transition = 'transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1)';
+                        track.style.transform = 'translate3d(0, 0, 0)';
+
+                        track.addEventListener('transitionend', function handler() {
+                            track.removeEventListener('transitionend', handler);
+                            isAnimating = false;
+                        }, { once: true });
+                    });
+                });
+            }
+
+            if (nextBtn && prevBtn) {
+                nextBtn.addEventListener('click', moveNext);
+                prevBtn.addEventListener('click', movePrev);
+            }
+
+            let touchStartX = 0;
+            let touchEndX = 0;
+
+            if (carouselViewport) {
+                carouselViewport.addEventListener('touchstart', e => {
+                    touchStartX = e.changedTouches[0].screenX;
+                }, { passive: true });
+
+                carouselViewport.addEventListener('touchend', e => {
+                    touchEndX = e.changedTouches[0].screenX;
+                    if (touchEndX < touchStartX - 50) moveNext(); 
+                    if (touchEndX > touchStartX + 50) movePrev(); 
+                }, { passive: true });
+            }
+        });
+    </script>
+</body>
+</html>
